@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Ella，這99朵玫瑰都是為妳 ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ffe3ec, #ff3f7f);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Microsoft JhengHei", sans-serif;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.18);
+        border-radius: 24px;
+        padding: 44px;
+        text-align: center;
+        box-shadow: 0 28px 50px rgba(0,0,0,0.35);
+        max-width: 460px;
+        backdrop-filter: blur(12px);
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 34px;
+        margin-bottom: 14px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.75;
+        margin-bottom: 22px;
+    }
+
+    /* 🌹 中央玫瑰（代表 Ella） */
+    .rose {
+        position: relative;
+        width: 120px;
+        height: 200px;
+        margin: 0 auto 26px;
+    }
+
+    .petal {
+        position: absolute;
+        width: 82px;
+        height: 82px;
+        background: #d1003a;
+        border-radius: 50% 50% 50% 0;
+        transform-origin: bottom right;
+        animation: bloom 4s ease-in-out infinite;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(60deg); }
+    .petal:nth-child(3) { transform: rotate(120deg); }
+    .petal:nth-child(4) { transform: rotate(180deg); }
+
+    .center {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        background: darkred;
+        border-radius: 50%;
+        top: 46px;
+        left: 42px;
+        z-index: 2;
+    }
+
+    .stem {
+        position: absolute;
+        width: 6px;
+        height: 112px;
+        background: #2e8b57;
+        left: 57px;
+        top: 110px;
+        border-radius: 3px;
+    }
+
+    @keyframes bloom {
+        0%,100% { transform: scale(0.92); }
+        50% { transform: scale(1.08); }
+    }
+
+    /* 🌹 99 朵玫瑰花瓣飄落 */
+    .falling-rose {
+        position: fixed;
+        top: -30px;
+        font-size: 22px;
+        animation: fall 10s linear forwards;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(120vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="rose">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div>
+    </div>
+
+    <h1>Ella，情人節快樂 ❤️</h1>
+
+    <p>
+        如果名字會發光，<br>
+        那一定是妳的名字。<br>
+        如果心會迷路，<br>
+        那一定是因為妳太迷人。
+    </p>
+
+    <p>
+        這裡有 99 朵玫瑰，<br>
+        不是因為我浪漫，<br>
+        是因為我認真。<br><br>
+        土味一點說：<br>
+        我的人生地圖只有一個方向——<br>
+        那就是走向妳。
+    </p>
+
+    <p>
+        世界很吵，<br>
+        但只要是妳，<br>
+        我就願意安靜下來聽一輩子。
+    </p>
+
+    <p>
+        🌹 99 朵玫瑰代表長長久久，<br>
+        而我，只想把「久久」都給妳。
+    </p>
+
+    <p>—— 永遠偏心 Ella 的我 💌</p>
+</div>
+
+<script>
+    let roseCount = 0;
+    const maxRoses = 99;
+
+    function createRose() {
+        if (roseCount >= maxRoses) return;
+        roseCount++;
+
+        const rose = document.createElement("div");
+        rose.className = "falling-rose";
+        rose.innerHTML = "🌹";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (6 + Math.random() * 4) + "s";
+        document.body.appendChild(rose);
+
+        setTimeout(() => rose.remove(), 10000);
+    }
+
+    const interval = setInterval(() => {
+        createRose();
+        if (roseCount >= maxRoses) clearInterval(interval);
+    }, 200);
+</script>
+
+</body>
+</html>
